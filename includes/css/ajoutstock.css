@@ -1,0 +1,125 @@
+/* === AJOUT STOCK — STYLE FINAL === */
+
+/* Correction navbar fixed */
+body {
+  padding-top: 100px;
+  font-family: 'Poppins', sans-serif;
+  background: #f5f7fa;
+}
+
+/* TITRE */
+.intro h1 {
+  font-family: 'Montserrat', sans-serif;
+  color: #1D4ED8;
+  text-align: center;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 2.5rem;
+}
+
+.intro {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.intro p {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: #333;
+}
+
+.form-container h1 { 
+    font-family: 'Montserrat', sans-serif; 
+    font-size: 1.8rem; 
+    margin-bottom: 2rem; 
+    text-align: center; 
+    color:#333; 
+}
+
+/* CONTENEUR */
+.form-container {
+  max-width: 720px;
+  margin: auto;
+  background: #ffffff;
+  padding: 35px;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.08);
+}
+
+/* GROUPES */
+.form-group { margin-bottom: 20px; }
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #111;
+}
+
+.required { color: #DC2626; }
+
+/* INPUTS */
+input, select, textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1.8px solid #d1d5db;
+  font-size: 1rem;
+  transition: .25s;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #1D4ED8;
+  box-shadow: 0 0 0 3px rgba(29,78,216,.15);
+}
+
+/* BOUTONS */
+.form-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 25px;
+}
+
+.btn {
+  flex: 1;
+  padding: 13px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg,#16A34A,#22c55e);
+  color: white;
+}
+
+.btn-secondary {
+  background: #e5e7eb;
+  color: #111;
+}
+
+/* DISABLED MODE DEMO */
+input:disabled, select:disabled, textarea:disabled, button:disabled {
+  background: #f3f4f6;
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  body { padding-top: 80px; }
+
+  .form-container {
+    margin: 20px;
+    padding: 25px;
+  }
+
+  .form-actions { flex-direction: column; }
+}
