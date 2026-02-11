@@ -1,21 +1,21 @@
-<!-- PAGE MARAUDE - Dates - Maraud'App pour les dates et informations sur les maraudes-->
+<!-- PAGE MARAUDE Maraud'App pour les dates et informations sur les maraudes-->
+ 
 <?php
-// Démarrer la session
+// je démarre la session
 session_start();
 
-// Forcer l'encodage UTF-8
+// forcer l'encodage UTF-8
 header('Content-Type: text/html; charset=utf-8');
 
-// Récupère le nom de la page pour la navbar active
+// on récupère le nom de la page pour la navbar active
 $page = basename($_SERVER['PHP_SELF']);
 
-// ========================================
-// TRAITEMENT DU FORMULAIRE
-// ========================================
-
+// on se connecte a la base de données associée
 include 'includes/config.php'; // connexion à la base
 
-// On récupère les maraudes triées par date
+// -- TRAITEMENT DU FORMULAIRE -- // 
+
+// on récupère les maraudes triées par date
 $sql = "SELECT * FROM maraudes ORDER BY date ASC";
 $result = mysqli_query($link, $sql);
 
@@ -28,16 +28,17 @@ while ($row = mysqli_fetch_assoc($result)) {
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Maraudes</title>
-    <!-- Styles CSS -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maraudes</title>
+
+<!-- styles CSS -->
 <link rel="stylesheet" href="includes/css/header.css">
 <link rel="stylesheet" href="includes/css/pages-principales.css">
 <link rel="stylesheet" href="includes/css/maraude.css">
 <link rel="stylesheet" href="includes/css/footer.css">
 
-<!-- Icônes Boxicons -->
+<!-- icônes boxicons -->
 <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
 </head>
 <body>
@@ -45,9 +46,10 @@ while ($row = mysqli_fetch_assoc($result)) {
 <?php include 'includes/header.php'; ?>
 
 <main>
-  <!-- ===========================
-       SECTION INTRODUCTION
-       =========================== -->
+
+
+  <!-- // SECTION INTRODUCTION // -->
+
   <div class="intro">
     <h1>Prochaines maraudes</h1>
     <p>
@@ -61,12 +63,14 @@ while ($row = mysqli_fetch_assoc($result)) {
             <?php if (!empty($maraudes)): ?>
                 <ul>
                     <?php 
-                    // Tableau des mois en français
+                    // // tableau des mois avec le format "jj mois AAAA" via mois_fr
                     $mois_fr = [
                         1 => 'janvier', 2 => 'février', 3 => 'mars', 4 => 'avril',
                         5 => 'mai', 6 => 'juin', 7 => 'juillet', 8 => 'août',
                         9 => 'septembre', 10 => 'octobre', 11 => 'novembre', 12 => 'décembre'
                     ];
+
+                    // on affiche toutes les maraudes disponibles dans une liste,
 
                     foreach ($maraudes as $maraude):
                         $date = new DateTime($maraude['date']);
@@ -93,7 +97,7 @@ while ($row = mysqli_fetch_assoc($result)) {
             <?php endif; ?>
         </div>
     </main>
-<!-- Footer -->
+<!-- footer -->
 <?php include 'includes/footer.php'; ?>
 
 </body>

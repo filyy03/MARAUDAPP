@@ -4,11 +4,11 @@
 <footer id="footer">
   <div class="footer-container">
 
-    <!-- Titre du footer -->
+    <!-- titre du footer -->
     <h2><span>MARAUD'APP</span> — L'entraide en action.</h2>
     <p>Merci de votre visite 🤍</p>
 
-    <!-- Liens de navigation admin -->
+    <!-- liens de navigation admin -->
     <ul class="footer-links">
       <li><a href="admindashboard.php">Dashboard</a></li>
       <li><a href="ajoutstock.php">Ajout Stock</a></li>
@@ -16,7 +16,7 @@
       <li><a href="index.php">Retour Maraud'App</a></li>
     </ul>
 
-    <!-- Icônes réseaux sociaux -->
+    <!-- icônes réseaux sociaux -->
     <div class="social-icons">
       <a href="https://www.linkedin.com/in/filytoure" target="_blank" aria-label="LinkedIn">
         <i class='bx bxl-linkedin'></i>
@@ -26,7 +26,7 @@
       </a>
     </div>
 
-    <!-- Copyright -->
+    <!-- copyright -->
     <p class="copyright">
       © 2026 MARAUD'APP — Fily TOURE - Tous droits réservés.
     </p>

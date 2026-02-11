@@ -1,14 +1,14 @@
 <!-- PAGE DON - Formulaire permettant aux utilisateurs de proposer des dons avec sélection dynamique des produits et insertion en base de données -->
  
 <?php
-// Démarrer la session (nécessaire pour $_SESSION)
+// je démarre la session
 session_start();
 
 
-// Forcer l'encodage UTF-8
+// forcer l'encodage UTF-8
 header('Content-Type: text/html; charset=utf-8');
 
-// Récupère le nom de la page pour la navbar active
+// on récupère le nom de la page pour la navbar active
 $page = basename($_SERVER['PHP_SELF']);
 ?>
 
@@ -20,13 +20,13 @@ $page = basename($_SERVER['PHP_SELF']);
 <title>Faire un don - Maraud'App</title>
 <link rel="icon" type="image/image/svg+xml" href="includes/images/favicon.svg">
 
-<!-- Styles CSS -->
+<!-- styles CSS -->
 <link rel="stylesheet" href="includes/css/header.css">
 <link rel="stylesheet" href="includes/css/pages-principales.css">
 <link rel="stylesheet" href="includes/css/forms.css">
 <link rel="stylesheet" href="includes/css/footer.css">
 
-<!-- Icônes Boxicons -->
+<!-- icônes boxicons -->
 <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
 </head>
 
@@ -35,18 +35,19 @@ $page = basename($_SERVER['PHP_SELF']);
 <?php include 'includes/header.php'; ?>
 
 <?php
-// ========================================
-// TRAITEMENT DU FORMULAIRE
-// ========================================
+
+// -- TRAITEMENT DU FORMULAIRE -- //
 include 'includes/config.php';
 
-// Variables pour les messages
+// on prépare les variables pour les messages
 $success = '';
 $error = '';
 
-// Si le formulaire est soumis
+
+// si le formulaire est soumis
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Récupération et nettoyage des données
+
+    // on récupère et on nettoie les données
     $nom = trim($_POST['nom_donateur']);
     $telephone = isset($_POST['telephone']) ? trim($_POST['telephone']) : '';
     $categorie = trim($_POST['categorie']);
@@ -54,31 +55,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $quantite = (int)$_POST['quantite'];
     $message = isset($_POST['message']) ? trim($_POST['message']) : '';
 
-    // Préparation de la requête SQL (protection injection SQL)
+    // on prépare la requête SQL
     $sql = "INSERT INTO dons (nom_donateur, telephone, categorie, type_don, quantite, message) 
             VALUES (?, ?, ?, ?, ?, ?)";
     $stmt = mysqli_prepare($link, $sql);
     
-    // Liaison des paramètres
+    // on lie les paramètres
     mysqli_stmt_bind_param($stmt, "ssssis", $nom, $telephone, $categorie, $type, $quantite, $message);
     
-    // Exécution et gestion des erreurs
+    // execution et gestion du résultat
     if (mysqli_stmt_execute($stmt)) {
         $success = "Merci pour votre don ! Notre équipe étudiera votre proposition.";
     } else {
         $error = "Erreur lors de l'envoi : " . mysqli_error($link);
     }
     
-    // Fermeture du statement
+    // on ferme le statement
     mysqli_stmt_close($stmt);
 }
 ?>
 
 <main>
   
-  <!-- ===========================
-       SECTION INTRODUCTION
-       =========================== -->
+
+  <!-- // SECTION INTRODUCTION // -->
+
   <section class="intro">
     <h1>Faire un don</h1>
     <p>
@@ -86,9 +87,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </p>
   </section>
 
-  <!-- ===========================
-       MESSAGES DE RETOUR
-       =========================== -->
+
+  <!-- // MESSAGES DE RETOUR // -->
+
   <?php if (!empty($success)): ?>
     <p style="color: green; font-weight: 600; margin-bottom: 15px; text-align: center;">
         <?php echo htmlspecialchars($success); ?>
@@ -101,27 +102,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </p>
   <?php endif; ?>
 
-  <!-- ===========================
-       FORMULAIRE DE DON
-       =========================== -->
+
+  <!-- // FORMULAIRE DE DON // -->
   <div class="form-container">
     <h2>Remplir le formulaire</h2>
 
     <form action="don.php" method="post">
         
-        <!-- Nom du donateur -->
+        <!-- nom du donateur -->
         <div class="form-group">
             <label for="nom_donateur">Nom</label>
             <input type="text" id="nom_donateur" name="nom_donateur" placeholder="Votre nom">
         </div>
 
-        <!-- Téléphone (obligatoire) -->
+        <!-- numero de téléphone (obligatoire) -->
         <div class="form-group">
             <label for="telephone">Téléphone<span class="required">*</span></label>
             <input type="tel" id="telephone" name="telephone" placeholder="06XXXXXXXX" required>
         </div>
 
-        <!-- Catégorie avec datalist (obligatoire) -->
+        <!-- catégorie (obligatoire) -->
         <div class="form-group">
             <label for="categorie">Catégorie<span class="required">*</span></label>
             <input 
@@ -142,7 +142,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </datalist>
         </div>
 
-        <!-- Type de produit (dépend de la catégorie) -->
+        <!-- type de produit (dépend de la catégorie) -->
         <div class="form-group">
             <label for="type_article">Type de produit<span class="required">*</span></label>
             <input 
@@ -157,7 +157,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <datalist id="types"></datalist>
         </div>
 
-        <!-- Quantité -->
+        <!-- quantité -->
         <div class="form-group">
             <label for="quantite">Quantité<span class="required">*</span></label>
             <input 
@@ -172,13 +172,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             >
         </div>
 
-        <!-- Message facultatif -->
+        <!-- message  -->
         <div class="form-group">
             <label for="message">Message (facultatif)</label>
             <textarea id="message" name="message" placeholder="Message supplémentaire..."></textarea>
         </div>
 
-        <!-- Bouton d'envoi -->
+        <!-- bouton d'envoi -->
         <div class="form-actions">
             <button 
                 type="submit" 
@@ -194,12 +194,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 </main>
 
-<!-- ===========================
-     SCRIPT - SÉLECTION DYNAMIQUE
-     Met à jour les types de produits selon la catégorie
-     =========================== -->
+
+<!-- // SCRIPT - SÉLECTION DYNAMIQUE pour mettre à jour les types de produits selon la catégorie // -->
+
 <script>
-// Produits disponibles par catégorie
+// produits disponibles par catégorie
 const productsByCategory = {
     "Vêtements": ["Doudoune Homme","Pull Homme","Pantalon Homme","Doudoune Femme","Pull Femme","Pantalon Femme","Vêtements Enfants"],
     "Couvertures": ["Couverture","Couverture de survie","Plaid"],
@@ -208,32 +207,32 @@ const productsByCategory = {
     "Accessoires": ["Gants","Bonnet","Écharpe"]
 };
 
-// Sélection des éléments du formulaire
+// on selectionne des éléments du formulaire
 const categorySelect = document.getElementById('categorie');
 const typeInput = document.getElementById('type_article');
 const typeDatalist = document.getElementById('types');
 
-// Écouter les changements de catégorie
+// comprendre les changements de catégorie
 categorySelect.addEventListener('input', () => {
     const selectedCategory = categorySelect.value;
     const products = productsByCategory[selectedCategory] || [];
 
-    // Vider la liste des types
+    // on vide la liste des types
     typeDatalist.innerHTML = '';
     
-    // Ajouter les nouveaux types selon la catégorie
+    // pour ajouter les nouveaux types selon la catégorie
     products.forEach(prod => {
         const option = document.createElement('option');
         option.value = prod;
         typeDatalist.appendChild(option);
     });
 
-    // Réinitialiser le champ type
+    // réinitialiser le champ type
     typeInput.value = '';
 });
 </script>
 
-<!-- Footer -->
+<!-- footer -->
 <?php include 'includes/footer.php'; ?>
 
 </body>

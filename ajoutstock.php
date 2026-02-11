@@ -1,39 +1,40 @@
 <!-- PAGE AJOUT STOCK - Admin Maraud'App pour les pages d'administration -->
 
 <?php
-// Démarrer la session
+// je démarre la session
 session_start();
 
-// Connexion à la base de données
+// on se connecte a la base de données associée
 include 'includes/config.php';
 
-// ========================================
-// VÉRIFICATION CONNEXION ADMIN
-// ========================================
+
+// -- ON VERIFIE QUE L'ADMIN S'EST BIEN AUTHENTIFIE -- //
+
 if (!isset($_SESSION['admin_logged'])) {
-    // Si non connecté, rediriger vers login
+    // si il est non connecté, on redirige vers login
     header("Location: login.php");
     exit;
 }
 
-// Variables pour les messages
+
+// on prépare les variables pour les messages
 $message = '';
 $message_type = '';
 
-// ========================================
-// MODE DEMO - LECTURE SEULE
-// ========================================
-if ($_SESSION['admin_role'] === 'demo') {
+// on récupere le statut (admin ou demo)
+$role = $_SESSION['admin_role'] ?? 'demo';
+
+// MODE DEMO - LECTURE SEULE //
+if ($role === 'demo') {
     $message = "⚠️ Mode démo : vous ne pouvez pas ajouter de stock.";
     $message_type = 'info';
 }
 
-// ========================================
-// TRAITEMENT DU FORMULAIRE
-// ========================================
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && $_SESSION['admin_role'] !== 'demo') {
+
+// -- TRAITEMENT DU FORMULAIRE -- //
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && $role !== 'demo') {
     
-    // Récupération et nettoyage des données
+    // on récupère et on nettoie les données
     $categorie = isset($_POST['categorie']) ? trim($_POST['categorie']) : '';
     $type_article = isset($_POST['type_article']) ? trim($_POST['type_article']) : '';
     $quantite = isset($_POST['quantite']) ? intval($_POST['quantite']) : 0;
@@ -43,18 +44,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $_SESSION['admin_role'] !== 'demo')
     $localisation = isset($_POST['localisation']) ? trim($_POST['localisation']) : '';
     $note = isset($_POST['note']) ? trim($_POST['note']) : '';
 
-    // Validation des champs obligatoires
+    // validation des champs obligatoires
     if (!empty($categorie) && !empty($type_article) && $quantite > 0) {
         
-        // Préparation de la requête SQL
+        // on prépare la requête SQL
         $sql = "INSERT INTO stocks (categorie, type_article, taille, quantite, etat, priorite, localisation, note) 
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
         $stmt = mysqli_prepare($link, $sql);
         
-        // Liaison des paramètres
+        // on lie les paramètres
         mysqli_stmt_bind_param($stmt, "sssissss", $categorie, $type_article, $taille, $quantite, $etat, $priorite, $localisation, $note);
 
-        // Exécution et gestion du résultat
+        // execution et gestion du résultat
         if (mysqli_stmt_execute($stmt)) {
             $message = "✓ Stock ajouté avec succès !";
             $message_type = 'success';
@@ -63,10 +64,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $_SESSION['admin_role'] !== 'demo')
             $message_type = 'error';
         }
         
-        // Fermeture du statement
+        // on ferme le statement
         mysqli_stmt_close($stmt);
     } else {
-        // Champs obligatoires manquants
+        // champs obligatoires manquants
         $message = "✗ Veuillez remplir tous les champs obligatoires.";
         $message_type = 'error';
     }
@@ -80,15 +81,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $_SESSION['admin_role'] !== 'demo')
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ajout Stock - Maraud'App</title>
 
-<!-- Favicon -->
+<!-- favicon -->
 <link rel="icon" type="image/image/svg+xml" href="includes/images/favicon.svg">
 
-<!-- Styles CSS -->
+<!-- styles CSS -->
 <link rel="stylesheet" href="includes/css/header.css">
 <link rel="stylesheet" href="includes/css/ajoutstock.css">
 <link rel="stylesheet" href="includes/css/footer.css">
 
-<!-- Icônes Boxicons -->
+<!-- icônes Boxicons -->
 <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
 </head>
 
@@ -96,9 +97,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $_SESSION['admin_role'] !== 'demo')
 
 <?php include 'includes/headeradmin.php'; ?>
 
-<!-- ===========================
-     MESSAGE DE RETOUR
-     =========================== -->
+
+<!-- MESSAGE DE RETOUR -->
+
 <?php if ($message): ?>
     <div class="message <?php echo $message_type; ?>" style="text-align:center; margin:20px 0; padding:15px; border-radius:8px;">
         <?php echo htmlspecialchars($message); ?>
@@ -107,9 +108,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $_SESSION['admin_role'] !== 'demo')
 
 <main>
 
-    <!-- ===========================
-         SECTION INTRODUCTION
-         =========================== -->
+
+    <!-- // SECTION INTRODUCTION // -->
+
     <div class="intro">
         <h1>Ajouter du stock</h1>
         <p>
@@ -119,15 +120,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $_SESSION['admin_role'] !== 'demo')
         </p>
     </div>
 
-    <!-- ===========================
-         FORMULAIRE D'AJOUT STOCK
-         =========================== -->
+
+    <!-- // FORMULAIRE D'AJOUT STOCK // -->
+
     <div class="form-container">
         <h1>Remplir le formulaire</h1>
 
         <form action="ajoutstock.php" method="post" class="stock-form">
             
-            <!-- Catégorie (obligatoire) -->
+            <!-- catégorie (obligatoire) -->
             <div class="form-group">
                 <label for="categorie">Catégorie<span class="required">*</span></label>
                 <input 
@@ -137,7 +138,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $_SESSION['admin_role'] !== 'demo')
                     list="categories" 
                     required 
                     placeholder="Sélectionnez ou tapez une catégorie"
-                    <?php echo ($_SESSION['admin_role']==='demo') ? 'disabled' : ''; ?>
+                    <?php echo ($role ==='demo') ? 'disabled' : ''; ?>
                 >
                 <datalist id="categories">
                     <option value="Vêtements">
@@ -148,7 +149,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $_SESSION['admin_role'] !== 'demo')
                 </datalist>
             </div>
 
-            <!-- Type de produit (obligatoire, dépend de la catégorie) -->
+            <!-- type de produit (obligatoire, dépend de la catégorie) -->
             <div class="form-group">
                 <label for="type_article">Type de produit<span class="required">*</span></label>
                 <input 
@@ -158,12 +159,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $_SESSION['admin_role'] !== 'demo')
                     list="types" 
                     required 
                     placeholder="Sélectionnez ou tapez un type"
-                    <?php echo ($_SESSION['admin_role']==='demo') ? 'disabled' : ''; ?>
+                    <?php echo ($role ==='demo') ? 'disabled' : ''; ?>
                 >
                 <datalist id="types"></datalist>
             </div>
 
-            <!-- Quantité (obligatoire) -->
+            <!-- quantité (obligatoire) -->
             <div class="form-group">
                 <label for="quantite">Quantité<span class="required">*</span></label>
                 <input 
@@ -174,11 +175,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $_SESSION['admin_role'] !== 'demo')
                     max="1000" 
                     required 
                     placeholder="Ex: 10"
-                    <?php echo ($_SESSION['admin_role']==='demo') ? 'disabled' : ''; ?>
+                    <?php echo ($role ==='demo') ? 'disabled' : ''; ?>
                 >
             </div>
 
-            <!-- Taille (facultatif) -->
+            <!-- taille -->
             <div class="form-group">
                 <label for="taille">Taille</label>
                 <input 
@@ -186,17 +187,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $_SESSION['admin_role'] !== 'demo')
                     id="taille" 
                     name="taille" 
                     placeholder="Ex: M, L, XL"
-                    <?php echo ($_SESSION['admin_role']==='demo') ? 'disabled' : ''; ?>
+                    <?php echo ($role ==='demo') ? 'disabled' : ''; ?>
                 >
             </div>
 
-            <!-- État (facultatif) -->
+            <!-- etat -->
             <div class="form-group">
                 <label for="etat">État</label>
                 <select 
                     id="etat" 
                     name="etat"
-                    <?php echo ($_SESSION['admin_role']==='demo') ? 'disabled' : ''; ?>
+                    <?php echo ($role==='demo') ? 'disabled' : ''; ?>
                 >
                     <option value="Bon" selected>Bon</option>
                     <option value="Moyen">Moyen</option>
@@ -204,13 +205,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $_SESSION['admin_role'] !== 'demo')
                 </select>
             </div>
 
-            <!-- Priorité (facultatif) -->
+            <!-- priorité -->
             <div class="form-group">
                 <label for="priorite">Priorité</label>
                 <select 
                     id="priorite" 
                     name="priorite"
-                    <?php echo ($_SESSION['admin_role']==='demo') ? 'disabled' : ''; ?>
+                    <?php echo ($role ==='demo') ? 'disabled' : ''; ?>
                 >
                     <option value="urgent">Urgent</option>
                     <option value="important">Important</option>
@@ -218,7 +219,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $_SESSION['admin_role'] !== 'demo')
                 </select>
             </div>
 
-            <!-- Localisation (facultatif) -->
+            <!-- localisation -->
             <div class="form-group">
                 <label for="localisation">Localisation</label>
                 <input 
@@ -226,11 +227,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $_SESSION['admin_role'] !== 'demo')
                     id="localisation" 
                     name="localisation" 
                     placeholder="Ex: Entrepôt A, Étagère 3"
-                    <?php echo ($_SESSION['admin_role']==='demo') ? 'disabled' : ''; ?>
+                    <?php echo ($role==='demo') ? 'disabled' : ''; ?>
                 >
             </div>
 
-            <!-- Note/Commentaires (facultatif) -->
+            <!-- commentaires -->
             <div class="form-group">
                 <label for="note">Commentaires</label>
                 <textarea 
@@ -238,16 +239,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $_SESSION['admin_role'] !== 'demo')
                     name="note" 
                     rows="4" 
                     placeholder="Notes additionnelles sur cet article..."
-                    <?php echo ($_SESSION['admin_role']==='demo') ? 'disabled' : ''; ?>
+                    <?php echo ($role==='demo') ? 'disabled' : ''; ?>
                 ></textarea>
             </div>
 
-            <!-- Boutons d'action -->
+            <!-- boutons d'action -->
             <div class="form-actions">
                 <button 
                     type="submit" 
                     class="btn btn-primary"
-                    <?php echo ($_SESSION['admin_role']==='demo') ? 'disabled' : ''; ?>
+                    <?php echo ($role==='demo') ? 'disabled' : ''; ?>
                 >
                     Ajouter au stock
                 </button>
@@ -259,12 +260,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $_SESSION['admin_role'] !== 'demo')
 
 </main>
 
-<!-- ===========================
-     SCRIPT - SÉLECTION DYNAMIQUE
-     Met à jour les types selon la catégorie
-     =========================== -->
+
+<!-- // SCRIPT - SÉLECTION DYNAMIQUE pour mettre à jour les types selon la catégorie -->
+
 <script>
-// Produits disponibles par catégorie
+// produits disponibles par catégorie
 const productsByCategory = {
     "Vêtements": ["Doudoune Homme","Pull Homme","Pantalon Homme","Doudoune Femme","Pull Femme","Pantalon Femme","Vêtements Enfants"],
     "Couvertures": ["Couverture","Couverture de survie","Plaid"],
@@ -273,32 +273,32 @@ const productsByCategory = {
     "Accessoires": ["Gants","Bonnet","Écharpe"]
 };
 
-// Sélection des éléments
+// sélection des éléments
 const categorySelect = document.getElementById('categorie');
 const typeInput = document.getElementById('type_article');
 const typeDatalist = document.getElementById('types');
 
-// Écouter les changements de catégorie
+// comprendre les changements de catégorie
 categorySelect.addEventListener('input', () => {
     const selectedCategory = categorySelect.value;
     const products = productsByCategory[selectedCategory] || [];
 
-    // Vider la liste des types
+    // vider la liste des types
     typeDatalist.innerHTML = '';
     
-    // Ajouter les nouveaux types
+    // ajouter les nouveaux types
     products.forEach(prod => {
         const option = document.createElement('option');
         option.value = prod;
         typeDatalist.appendChild(option);
     });
 
-    // Réinitialiser le champ type
+    // réinitialiser le champ type
     typeInput.value = '';
 });
 </script>
 
-<!-- Footer admin -->
+<!-- footer admin -->
 <?php include 'includes/footeradmin.php'; ?>
 
 </body>

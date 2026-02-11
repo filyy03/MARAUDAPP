@@ -1,51 +1,50 @@
 <!-- PAGE BÉNÉVOLE - Formulaire d'inscription permettant aux utilisateurs de devenir bénévoles avec enregistrement des informations en base de données -->
 
 <?php
-// Démarrer la session
+// je démarre la session
 session_start();
 
-// Forcer l'encodage UTF-8
+// forcer l'encodage UTF-8
 header('Content-Type: text/html; charset=utf-8');
 
-// Récupère le nom de la page pour la navbar active
+// je récupère le nom de la page pour la navbar active
 $page = basename($_SERVER['PHP_SELF']);
 
-// ========================================
-// TRAITEMENT DU FORMULAIRE
-// ========================================
+// on se connecte a la base de données associée
 include 'includes/config.php';
 
-// Variables pour les messages
+// on prépare les variables pour les messages
 $success = '';
 $error = '';
 
-// Si le formulaire est soumis
+// -- TRAITEMENT DU FORMULAIRE -- //
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Récupération et nettoyage des données
+
+    // on récupère et on nettoie les données
     $nom = trim($_POST['nom']);
     $email = trim($_POST['email']);
     $date_dispo = $_POST['date_dispo'];
     $message = isset($_POST['message']) ? trim($_POST['message']) : '';
     
-    // Rôle vide pour l'instant (sera défini par l'admin plus tard)
+    // on prépare la variable pour les rôles
     $role = '';
 
-    // Préparation de la requête SQL (protection injection SQL)
+    // on prépare la requête SQL
     $sql = "INSERT INTO benevoles (nom, contact, date_dispo, role, message) 
             VALUES (?, ?, ?, ?, ?)";
     $stmt = mysqli_prepare($link, $sql);
     
-    // Liaison des paramètres
+    // on lie les paramètres
     mysqli_stmt_bind_param($stmt, "sssss", $nom, $email, $date_dispo, $role, $message);
     
-    // Exécution et gestion des erreurs
+    // execution et gestion du résultat
     if (mysqli_stmt_execute($stmt)) {
         $success = "Merci ! Nous vous recontacterons bientôt pour la suite.";
     } else {
         $error = "Erreur lors de l'inscription : " . mysqli_error($link);
     }
     
-    // Fermeture du statement
+    // on ferme le statement
     mysqli_stmt_close($stmt);
 }
 ?>
@@ -58,13 +57,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <title>Devenir Bénévole - Maraud'App</title>
 <link rel="icon" type="image/image/svg+xml" href="includes/images/favicon.svg">
 
-<!-- Styles CSS -->
+<!-- styles CSS -->
 <link rel="stylesheet" href="includes/css/header.css">
 <link rel="stylesheet" href="includes/css/pages-principales.css">
 <link rel="stylesheet" href="includes/css/forms.css">
 <link rel="stylesheet" href="includes/css/footer.css">
 
-<!-- Icônes Boxicons -->
+<!-- icônes Boxicons -->
 <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
 </head>
 
@@ -73,10 +72,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <?php include 'includes/header.php'; ?>
 
 <main>
+
   
-  <!-- ===========================
-       SECTION INTRODUCTION
-       =========================== -->
+  <!-- // SECTION INTRODUCTION // -->
+
   <div class="intro">
     <h1>Devenir Bénévole</h1>
     <p>
@@ -84,9 +83,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </p>
   </div>
 
-  <!-- ===========================
-       MESSAGES DE RETOUR
-       =========================== -->
+
+  <!-- // MESSAGES DE RETOUR // -->
+
   <?php if (!empty($success)): ?>
     <p style="color: green; font-weight: 600; margin-bottom: 15px; text-align: center;">
         <?php echo htmlspecialchars($success); ?>
@@ -99,34 +98,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </p>
   <?php endif; ?>
 
-  <!-- ===========================
-       FORMULAIRE D'INSCRIPTION
-       =========================== -->
+
+  <!-- // FORMULAIRE D'INSCRIPTION // -->
   <div class="form-container">
     <h2>Remplir le formulaire</h2>
 
     <form action="benevole.php" method="post">
         
-        <!-- Nom complet -->
+        <!-- nom complet -->
         <div class="form-group">
             <label for="nom">Nom <span class="required">*</span></label>
             <input type="text" id="nom" name="nom" placeholder="Votre nom" required>
         </div>
 
-        <!-- Email -->
+        <!-- adresse mail -->
         <div class="form-group">
             <label for="email">Email <span class="required">*</span></label>
             <input type="email" id="email" name="email" placeholder="votre.email@exemple.com" required>
         </div>
 
-       <!-- Date de disponibilité parmi celles ouvertes-->
+       <!-- date de disponibilité parmi celles ouvertes-->
       <div class="form-group">
           <label for="date_dispo">Date de disponibilité</label>
           <select id="date_dispo" name="date_dispo" required>
               <option value="">Sélectionnez une date</option>
 
+
               <?php
-              // Tableau des mois en français
+              // tableau des mois pour que le format soit "jj mois AAAA"
               $moisFR = [
                   1 => 'janvier', 2 => 'février', 3 => 'mars', 4 => 'avril',
                   5 => 'mai', 6 => 'juin', 7 => 'juillet', 8 => 'août',
@@ -135,6 +134,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
               $query = "SELECT id, date FROM maraudes ORDER BY date ASC";
               $result = mysqli_query($link, $query);
+
+              // on transforme les dates de maraudes récupérées en options dans le formulaire
 
               if ($result && mysqli_num_rows($result) > 0) {
                   while ($row = mysqli_fetch_assoc($result)) {
@@ -155,13 +156,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
           </select>
       </div>
 
-        <!-- Message facultatif -->
+        <!-- message -->
         <div class="form-group">
             <label for="message">Message (facultatif)</label>
             <textarea id="message" name="message" placeholder="Message supplémentaire..."></textarea>
         </div>
 
-        <!-- Bouton d'envoi -->
+        <!-- bouton d'envoi -->
         <div class="form-actions">
             <button type="submit" class="btn btn-primary">S'inscrire</button>
         </div>
@@ -171,7 +172,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 </main>
 
-<!-- Footer -->
+<!-- footer -->
 <?php include 'includes/footer.php'; ?>
 
 </body>

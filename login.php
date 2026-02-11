@@ -1,27 +1,27 @@
 <!-- PAGE DE CONNEXION ADMIN - Connexion à l'espace admin -->
 
 <?php
-// Démarrer la session
+// je démarre la session
 session_start();
 
-// Connexion à la base de données
+// on se connecte a la base de données associée
 include 'includes/config.php';
 
-// Variable pour les messages d'erreur
+// on prépare les variables pour les messages
 $error = '';
 
-// ========================================
-// TRAITEMENT DU FORMULAIRE
-// ========================================
+
+// -- TRAITEMENT DU FORMULAIRE -- // 
+
 if (isset($_POST['submit'])) {
-    // Récupération et nettoyage des données
+    // on récupère et on nettoie les données
     $email = trim($_POST['email']);
     $motdepasse = $_POST['password'];
 
-    // Vérifier que les champs ne sont pas vides
+    // on vérifie que les champs ne sont pas vides
     if (!empty($email) && !empty($motdepasse)) {
         
-        // Rechercher l'utilisateur par email
+        // on recherche l'utilisateur par email
         $sql = "SELECT * FROM admins WHERE email = ?";
         $stmt = mysqli_prepare($link, $sql);
         mysqli_stmt_bind_param($stmt, "s", $email);
@@ -30,44 +30,48 @@ if (isset($_POST['submit'])) {
         $user = mysqli_fetch_assoc($result);
 
         if ($user) {
-            // ===== CAS 1 : Admin réel avec mot de passe hashé =====
+
+            // CAS 1 admin réel avec mot de passe hashé =====
             if ($user['role'] === 'admin' && password_verify($motdepasse, $user['password'])) {
-                // Authentification réussie
+                // confirmation d'authentification réussie
                 $_SESSION['admin_logged'] = true;
                 $_SESSION['admin_id'] = $user['id'];
                 $_SESSION['admin_email'] = $user['email'];
                 $_SESSION['admin_role'] = $user['role'];
                 
-                // Redirection vers le dashboard
+                // redirection vers le dashboard
                 header("Location: admindashboard.php");
                 exit;
             }
-            // ===== CAS 2 : Compte demo (mot de passe en clair) =====
+
+            // CAS 2 compte demo (mot de passe pas hashé) =====
             elseif ($user['role'] === 'demo' && $motdepasse === $user['password']) {
-                // Authentification demo réussie
+                // confirmation d'authentification réussie au mode demo
                 $_SESSION['admin_logged'] = true;
                 $_SESSION['admin_id'] = $user['id'];
                 $_SESSION['admin_email'] = $user['email'];
                 $_SESSION['admin_role'] = $user['role'];
                 
-                // Redirection vers le dashboard
+                // redirection vers le dashboard
                 header("Location: admindashboard.php");
                 exit;
             }
-            // ===== CAS 3 : Mot de passe incorrect =====
+
+            // CAS 3 mot de passe incorrect =====
             else {
                 $error = "Mot de passe incorrect.";
             }
         } 
-        // ===== CAS 4 : Email non trouvé =====
+
+        //CAS 4 adresse mail non trouvé =====
         else {
             $error = "Email incorrect.";
         }
 
-        // Fermer le statement
+        // on ferme le statement
         mysqli_stmt_close($stmt);
     } 
-    // ===== CAS 5 : Champs vides =====
+    //CAS 5 Champs vides =====
     else {
         $error = "Veuillez remplir tous les champs.";
     }
@@ -81,16 +85,16 @@ if (isset($_POST['submit'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Connexion Admin - Maraud'App</title>
     
-    <!-- Favicon -->
+    <!-- favicon -->
     <link rel="icon" type="image/svg+xml" href="includes/images/favicon.svg">
     
-    <!-- Styles CSS -->
+    <!-- styles CSS -->
     <link rel="stylesheet" href="includes/css/header.css">
     <link rel="stylesheet" href="includes/css/pages-principales.css">
     <link rel="stylesheet" href="includes/css/forms.css">
     <link rel="stylesheet" href="includes/css/footer.css">
     
-    <!-- Icônes Boxicons -->
+    <!-- icônes boxicons -->
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
 </head>
 
@@ -100,9 +104,9 @@ if (isset($_POST['submit'])) {
 
 <main>
     
-    <!-- ===========================
-         SECTION INTRODUCTION
-         =========================== -->
+
+    <!-- // SECTION INTRODUCTION // -->
+
     <div class="intro">
         <h1>Espace Admin</h1>
         <p>
@@ -111,15 +115,15 @@ if (isset($_POST['submit'])) {
         </p>
     </div>
     
-    <!-- ===========================
-         FORMULAIRE DE CONNEXION
-         =========================== -->
+
+    <!-- // FORMULAIRE DE CONNEXION // -->
+
     <div class="form-container">
         <h2>Connexion</h2>
 
         <form method="post" action="" class="login-form">
             
-            <!-- Champ Email -->
+            <!-- champ email -->
             <div class="form-group">
                 <label for="email">Email<span class="required">*</span></label>
                 <input 
@@ -132,7 +136,7 @@ if (isset($_POST['submit'])) {
                 >
             </div>
 
-            <!-- Champ Mot de passe -->
+            <!-- champ mot de passe -->
             <div class="form-group">
                 <label for="password">Mot de passe<span class="required">*</span></label>
                 <input 
@@ -145,14 +149,14 @@ if (isset($_POST['submit'])) {
                 >
             </div>
 
-            <!-- Message d'erreur -->
+            <!-- message d'erreur -->
             <?php if (!empty($error)): ?>
                 <p style="color: red; font-weight: 600; margin-bottom: 15px; text-align: center;">
                     <?php echo htmlspecialchars($error); ?>
                 </p>
             <?php endif; ?>
 
-            <!-- Bouton de soumission -->
+            <!-- bouton de soumission -->
             <div class="form-actions">
                 <button type="submit" name="submit" class="btn btn-primary btn-block">
                     Se connecter
@@ -164,7 +168,7 @@ if (isset($_POST['submit'])) {
 
 </main>
 
-<!-- Footer -->
+<!-- footer -->
 <?php include 'includes/footer.php'; ?>
 
 </body>

@@ -1,21 +1,21 @@
 <!-- PAGE CONTACT - Formulaire de contact avec messages flash (succès/erreur) et traitement des données via traitement.php -->
 
 <?php
-// Démarrer la session pour les messages flash
+// je démarre la session
 session_start();
 
 
-// Récupérer les valeurs sauvegardées après soumission
+// on récupère les valeurs sauvegardées après soumission
 $form_data = $_SESSION['form_data'] ?? [];
 
-// Nettoyer la session pour la prochaine soumission
+// on nettoie la session pour la prochaine soumission
 unset($_SESSION['form_data']);
 
-// Récupérer messages d'erreur / succès
+// récupérer messages d'erreur / succès
 $success = $_SESSION['success'] ?? '';
 $error = $_SESSION['error'] ?? '';
 
-// Supprimer les messages pour ne pas les afficher à nouveau après
+// on supprime les messages pour ne pas les afficher à nouveau après
 unset($_SESSION['success'], $_SESSION['error']);
 
 ?>
@@ -27,15 +27,15 @@ unset($_SESSION['success'], $_SESSION['error']);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact - Maraud'App</title>
     
-    <!-- Favicon -->
+    <!-- favicon -->
     <link rel="icon" type="image/image/svg+xml" href="includes/images/favicon.svg">
     
-    <!-- Styles CSS -->
+    <!-- styles CSS -->
     <link rel="stylesheet" href="includes/css/header.css">
     <link rel="stylesheet" href="includes/css/contact.css">
     <link rel="stylesheet" href="includes/css/footer.css">
     
-    <!-- Icônes Boxicons -->
+    <!-- icônes boxicons -->
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
 </head>
 
@@ -45,9 +45,9 @@ unset($_SESSION['success'], $_SESSION['error']);
 
 <main id="contact">
 
-    <!-- ===========================
-         MESSAGES FLASH (succès / erreur)
-         =========================== -->
+
+    <!-- // MESSAGES FLASH (succès / erreur) // -->
+
  <div class="message-container">
     <?php if ($success): ?>
         <p class="message success" id="flash-message">
@@ -62,9 +62,9 @@ unset($_SESSION['success'], $_SESSION['error']);
     <?php endif; ?>
 </div>
 
-    <!-- ===========================
-         SECTION INTRODUCTION
-         =========================== -->
+
+    <!-- // SECTION INTRODUCTION // -->
+
     <div class="intro">
         <h1>Contact</h1>
         <p>
@@ -72,13 +72,12 @@ unset($_SESSION['success'], $_SESSION['error']);
         </p>
     </div>
 
-    <!-- ===========================
-     FORMULAIRE DE CONTACT
-     Traitement: traitement.php
-     =========================== -->
+
+    <!-- // FORMULAIRE DE CONTACT // -->
+
 <form action="traitement.php" method="POST">
 
-    <!-- Champ Nom -->
+    <!-- champ nom -->
     <div class="input-box">
         <label for="nom">Nom<span class="required">*</span></label>
         <input 
@@ -91,7 +90,7 @@ unset($_SESSION['success'], $_SESSION['error']);
         >
     </div>
 
-    <!-- Champ Prénom -->
+    <!-- champ prénom -->
     <div class="input-box">
         <label for="prenom">Prénom<span class="required">*</span></label>
         <input 
@@ -104,7 +103,7 @@ unset($_SESSION['success'], $_SESSION['error']);
         >
     </div>
 
-    <!-- Champ Email -->
+    <!-- champ adresse mail -->
     <div class="input-box">
         <label for="email">Adresse mail<span class="required">*</span></label>
         <input 
@@ -117,7 +116,7 @@ unset($_SESSION['success'], $_SESSION['error']);
         >
     </div>
 
-    <!-- Champ Message -->
+    <!-- champ message -->
     <div class="input-box">
         <label for="message">Message<span class="required">*</span></label>
         <textarea 
@@ -128,25 +127,25 @@ unset($_SESSION['success'], $_SESSION['error']);
         ><?php echo isset($_POST['message']) ? htmlspecialchars($_POST['message']) : ''; ?></textarea>
     </div>
     
-    <!-- Bouton d'envoi -->
+    <!-- bouton d'envoi -->
     <button type="submit" class="bouton">Soumettre</button>
 
 </form>
 
 </main>
 
-<!-- Footer -->
+<!-- footer -->
 <?php include 'includes/footer.php'; ?>
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-    // Sélectionne tous les messages flash
+    // sélectionne tous les messages flash
     const messages = document.querySelectorAll(".message");
 
     messages.forEach(msg => {
-        // Fais disparaître le message après 3 secondes
+        // on fait disparaître le message après 3 secondes
         setTimeout(() => {
-            msg.style.transition = "opacity 0.5s"; // transition douce
+            msg.style.transition = "opacity 0.5s"; // transition 
             msg.style.opacity = 0; // on rend le message transparent
             setTimeout(() => msg.remove(), 500); // on supprime l'élément du DOM après la transition
         }, 3000);

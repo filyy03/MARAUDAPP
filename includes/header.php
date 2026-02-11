@@ -1,28 +1,28 @@
 <!-- HEADER Maraud'App pour les pages maraude, don, bénévole, espace admin, contact -->
 
 <?php
-// Définir la variable $page pour savoir quelle page est active
-// Si $page n'est pas définie, la récupérer automatiquement
+// je définis la variable $page pour savoir quelle page est active
+// si $page n'est pas définie, on la récupère automatiquement
 $page = $page ?? basename($_SERVER['PHP_SELF']);
 ?>
 
 <nav class="navbar">
   
-  <!-- Logo cliquable -->
+  <!-- logo cliquable -->
   <div class="logo">
     <a href="index.php">
       <img src="includes/images/logo1.png" alt="Logo Maraud'App">
     </a>
   </div>
 
-  <!-- Bouton hamburger pour mobile -->
+  <!-- bouton hamburger pour mobile -->
   <div class="menu-toggle">
     <span></span>
     <span></span>
     <span></span>
   </div>
 
-  <!-- Liens de navigation -->
+  <!-- liens de navigation -->
   <ul class="nav-links">
     <li>
       <a href="index.php" class="<?= ($page == 'index.php') ? 'active' : '' ?>">
@@ -58,22 +58,20 @@ $page = $page ?? basename($_SERVER['PHP_SELF']);
   
 </nav>
 
-<!-- ===========================
-     SCRIPT MENU MOBILE
-     =========================== -->
+<!-- SCRIPT MENU MOBILE -->
 <script>
-// Toggle du menu hamburger
+// toggle du menu hamburger
 const menuToggle = document.querySelector('.menu-toggle');
 const navLinks = document.querySelector('.nav-links');
 
 if (menuToggle) {
-  // Ouvrir/fermer le menu au clic sur le hamburger
+  // pour ouvrir/fermer le menu au clic sur le hamburger
   menuToggle.addEventListener('click', () => {
     menuToggle.classList.toggle('active');
     navLinks.classList.toggle('active');
   });
 
-  // Fermer le menu quand on clique sur un lien
+  // pour fermer le menu quand on clique sur un lien
   const links = navLinks.querySelectorAll('a');
   links.forEach(link => {
     link.addEventListener('click', () => {

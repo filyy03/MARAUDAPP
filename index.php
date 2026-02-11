@@ -1,7 +1,7 @@
 <!-- PAGE D'ACCUEIL - Maraud'App avec espace maraude, don, bénévole et partage -->
 
 <?php
-// on écupère le nom du fichier actuel pour la navbar active
+// on récupère le nom de la page pour la navbar active
 $page = basename($_SERVER['PHP_SELF']);
 ?>
 
@@ -13,12 +13,12 @@ $page = basename($_SERVER['PHP_SELF']);
 <title>Maraud'App</title>
 <link rel="icon" type="image/image/svg+xml" href="includes/images/favicon.svg">
 
-<!-- Styles CSS -->
+<!-- styles CSS -->
 <link rel="stylesheet" href="includes/css/header.css">
 <link rel="stylesheet" href="includes/css/footer.css">
 <link rel="stylesheet" href="includes/css/accueil.css">
 
-<!-- Icônes Boxicons -->
+<!-- icônes boxicons -->
 <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
 </head>
 
@@ -27,10 +27,10 @@ $page = basename($_SERVER['PHP_SELF']);
 <?php include 'includes/header.php'; ?>
 
 <main>
+
   
-  <!-- ===========================
-       SECTION INTRODUCTION
-       =========================== -->
+  <!-- // SECTION INTRODUCTION // -->
+
   <section class="intro">
     <h1>Bienvenue sur Maraud'App</h1>
     <p>
@@ -40,10 +40,8 @@ $page = basename($_SERVER['PHP_SELF']);
   </section>
 
 
-    <!-- ===========================
-       SECTION MARAUDES
-       Layout: Image gauche | Texte + Bouton partage droite
-       =========================== -->
+    <!-- // SECTION MARAUDES // -->
+
   <section class="hero-maraude">
     <div class="hero-text">
       <h2>Les prochaines maraudes</h2>
@@ -57,10 +55,9 @@ $page = basename($_SERVER['PHP_SELF']);
     </div>
   </section>
 
-  <!-- ===========================
-       SECTION DON
-       Layout: Image gauche | Texte droite
-       =========================== -->
+
+  <!-- // SECTION DON // -->
+
   <section class="hero-don">
     <div class="hero-image">
       <img src="includes/images/don.webp" alt="Faire un don">
@@ -74,10 +71,9 @@ $page = basename($_SERVER['PHP_SELF']);
     </div>
   </section>
 
-  <!-- ===========================
-       SECTION BÉNÉVOLAT
-       Layout: Texte gauche | Image droite (inversé)
-       =========================== -->
+
+  <!-- // SECTION BÉNÉVOLAT // -->
+
   <section class="hero-benevole">
     <div class="hero-text">
       <h2>Devenir bénévole</h2>
@@ -91,10 +87,9 @@ $page = basename($_SERVER['PHP_SELF']);
     </div>
   </section>
 
-  <!-- ===========================
-       SECTION PARTAGE
-       Layout: Image gauche | Texte + Bouton partage droite
-       =========================== -->
+
+  <!-- // SECTION PARTAGE // -->
+
   <section class="hero-partage">
     <div class="hero-image">
       <img src="includes/images/partage.webp" alt="Soutenir notre action">
@@ -105,7 +100,7 @@ $page = basename($_SERVER['PHP_SELF']);
         Même si vous ne pouvez pas donner ou participer sur le terrain, vous pouvez contribuer en parlant de Maraud'App autour de vous. Partagez nos actions sur les réseaux sociaux, invitez vos amis à rejoindre la plateforme et aidez-nous à toucher le plus de personnes possible. Chaque geste compte pour faire grandir la solidarité.
       </p>
       
-       <!-- Bouton de partage -->
+       <!-- bouton de partage -->
 <button id="btn-share" class="btn-don">Partager Maraud'App</button>
 </div>
 </section>
@@ -114,7 +109,7 @@ $page = basename($_SERVER['PHP_SELF']);
 
 <?php include 'includes/footer.php'; ?>
 
-<!-- ================ SCRIPT ===================== -->
+<!-- // SCRIPT // -->
 <script>
 const btn = document.getElementById('btn-share');
 
