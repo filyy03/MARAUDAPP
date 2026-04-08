@@ -41,7 +41,7 @@ if (!$prenom || !$nom || !$email || !$message) {
 // -- PRÉPARATION DU MAIL -- //
 
 // destinataire
-$to = "fily.toure054@gmail.com";
+$to = "fily.toure05@gmail.com";
 
 // sujet de l'email
 $subject = "Nouveau message depuis Maraud'App";
